@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Ludo web shell: Godot 4.8 default shell + always-on ad bar. Set as html/custom_html_shell. -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
@@ -89,6 +90,42 @@ body {
 	text-align: center;
 	z-index: 1;
 }
+
+/* ---- Ludo always-on ad bar (see scripts/services/ads/web_ad_provider.gd) ---- */
+#ludo-ad-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	height: 60px;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: #0A0F1E;
+	border-color: #2B385B;
+	border-style: solid;
+	border-width: 0;
+	z-index: 5;
+	overflow: hidden;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+#ludo-ad-bar.bottom { bottom: 0; border-top-width: 1px; }
+#ludo-ad-bar.top { top: 0; border-bottom-width: 1px; }
+#ludo-ad-bar ins.adsbygoogle { display: inline-block; width: 320px; height: 50px; }
+#ludo-house-ad {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	padding: 0 16px;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #F5B731, #FCD34D);
+	color: #11182C;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+#ludo-house-ad small { font-weight: 500; opacity: 0.8; }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -109,9 +146,57 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<div id="ludo-ad-bar" class="bottom" aria-label="Advertisement"></div>
+		<script>
+// Called from Godot through JavaScriptBridge (WebAdProvider).
+window.LudoAds = (function () {
+	const PLAY_URL = "https://play.google.com/store/apps/details?id=com.n0aimdev.ludo";
+	let adsenseLoaded = false;
+	function bar() { return document.getElementById("ludo-ad-bar"); }
+	function houseAd() {
+		return "<a id=\"ludo-house-ad\" href=\"" + PLAY_URL + "\" target=\"_blank\" rel=\"noopener\">" +
+			"Get Ludo on Google Play <small>Play offline, unlock themes</small></a>";
+	}
+	function show(cfg) {
+		const el = bar();
+		if (!el) { return; }
+		el.className = cfg.position === "top" ? "top" : "bottom";
+		el.style.display = "flex";
+		if (el.dataset.ready === "1") { return; }
+		el.dataset.ready = "1";
+		if (!cfg.client || !cfg.slot) {
+			el.innerHTML = houseAd();
+			return;
+		}
+		el.innerHTML = "<ins class=\"adsbygoogle\" data-ad-client=\"" + cfg.client + "\" data-ad-slot=\"" + cfg.slot + "\"></ins>";
+		const push = function () {
+			try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { el.innerHTML = houseAd(); }
+		};
+		if (adsenseLoaded) { push(); return; }
+		const s = document.createElement("script");
+		s.async = true;
+		s.crossOrigin = "anonymous";
+		s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.client);
+		s.onload = function () { adsenseLoaded = true; push(); };
+		s.onerror = function () { el.innerHTML = houseAd(); }; // blocked by an ad blocker
+		document.head.appendChild(s);
+		// Unfilled or blocked slot after a while -> house banner so the bar is never empty.
+		setTimeout(function () {
+			const ins = el.querySelector("ins.adsbygoogle");
+			if (ins && ins.getAttribute("data-ad-status") === "unfilled") { el.innerHTML = houseAd(); }
+		}, 6000);
+	}
+	function hide() {
+		const el = bar();
+		if (el) { el.style.display = "none"; }
+	}
+	return { show: show, hide: hide };
+}());
+		</script>
+
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5129532,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5374200,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

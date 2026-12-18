@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Ludo (N0aim)</title>
+  <title>Privacy Policy - Ludo (N0aim)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -94,7 +94,7 @@
     <div class="meta">
       <strong>App:</strong> Ludo (Android: <code>com.n0aimdev.ludo</code> &amp; Web: <code>Ludo-web</code>)<br />
       <strong>Developer:</strong> N0aim (Soumyajit Mukherjee)<br />
-      <strong>Effective Date:</strong> December 18, 2026<br />
+      <strong>Effective Date:</strong> December 18, 2026 (last updated December 18, 2026)<br />
       <strong>Contact:</strong> <a href="mailto:soumyajitmukherjee0201@gmail.com">soumyajitmukherjee0201@gmail.com</a>
     </div>
 
@@ -109,6 +109,7 @@
       <li><strong>Account Information:</strong> When you sign in via Supabase Auth (e.g., Google OAuth), we collect your email address, unique user ID (<code>auth.uid()</code>), and display username.</li>
       <li><strong>Gameplay, Rank &amp; Social Data:</strong> Match history, 2P/4P rank points (RP) and MMR, tactical intelligence scores, friends list, friend requests, and Team-Up party state.</li>
       <li><strong>Virtual Economy &amp; Purchase Metadata:</strong> Your earned Star balance, unlocked cosmetics, VIP status, and purchase verification metadata for SKUs (<code>stars_100</code>, <code>stars_300</code>, <code>stars_750</code>, <code>vip_monthly</code>), including store provider and transaction IDs for cross-platform sync and fraud prevention.</li>
+      <li><strong>Advertising Data:</strong> The free version shows one banner ad at the top or bottom of the screen and optional rewarded videos. On Android, Google AdMob may collect your device&#39;s Advertising ID, IP address, approximate location, and ad interaction data to serve, measure, and limit the frequency of ads. On the Web, Google AdSense may use cookies for the same purposes. VIP members see no ads.</li>
       <li><strong>Connection &amp; Telemetry Logs:</strong> Basic connection metadata (region, session timestamps, and error/disconnect diagnostics) required to run real-time multiplayer matches and enforce fair abandonment/cooldown rules.</li>
     </ul>
     <div class="callout">
@@ -119,20 +120,29 @@
     <p>To deliver authentication, cloud sync, multiplayer, and payments, Ludo uses the following processors:</p>
     <ul>
       <li><strong>Supabase:</strong> Authentication and PostgreSQL cloud database storage.</li>
-      <li><strong>Google Play Billing:</strong> In-app purchases and VIP subscriptions on Android.</li>
-      <li><strong>Razorpay:</strong> Web payment processing for Star packs and VIP subscriptions.</li>
+      <li><strong>Google Play Billing:</strong> In-app purchases and VIP subscriptions on Android. Purchase tokens are checked with the Google Play Developer API by a Supabase Edge Function before Stars or VIP are granted.</li>
+      <li><strong>Google AdMob (Android) &amp; Google AdSense (Web):</strong> Banner and optional rewarded video ads. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</li>
+      <li><strong>Razorpay:</strong> Web payment processing for Star packs and VIP subscriptions (only once web checkout is enabled; today web purchases are not offered).</li>
       <li><strong>GitHub Pages:</strong> Static hosting for the <code>Ludo-web</code> client and this Privacy Policy.</li>
-      <li><strong>Node.js WebSocket &amp; HTTP Server:</strong> Real-time multiplayer match relay, matchmaking, presence, and purchase verification.</li>
+      <li><strong>Node.js WebSocket &amp; HTTP Server:</strong> Real-time multiplayer match relay, matchmaking, and presence.</li>
     </ul>
 
-    <h2>3. Data Security &amp; Encryption</h2>
+    <h2>3. Advertising Choices</h2>
+    <ul>
+      <li>Ads are never shown as full-screen interruptions; rewarded videos are always optional.</li>
+      <li>On Android you can reset or delete your Advertising ID, or opt out of personalized ads, in <em>Settings &gt; Google &gt; Ads</em> (or <em>Settings &gt; Privacy &gt; Ads</em>).</li>
+      <li>On the Web you can manage personalized ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a> or block cookies in your browser.</li>
+      <li>Where required by law (for example in the EEA, UK, or Switzerland), you will be asked for consent before personalized ads are shown.</li>
+    </ul>
+
+    <h2>4. Data Security &amp; Encryption</h2>
     <p>
       All data transmitted between the Ludo client and our servers, Supabase, and payment providers is
       <strong>encrypted in transit</strong> using <strong>HTTPS</strong> and <strong>WSS (WebSocket Secure)</strong>.
       Database access is protected by Row-Level Security (RLS) policies scoped to your authenticated user ID.
     </p>
 
-    <h2>4. Account &amp; Data Deletion</h2>
+    <h2>5. Account &amp; Data Deletion</h2>
     <p>
       You may request permanent deletion of your Ludo account and all associated cloud data (profile, wallet,
       ratings, inventory, and friends) at any time:
@@ -141,16 +151,24 @@
       <li>Send an email to <a href="mailto:soumyajitmukherjee0201@gmail.com">soumyajitmukherjee0201@gmail.com</a> with the subject line: <strong>Ludo Account Deletion Request</strong>.</li>
       <li>Include the email address or username linked to your account so we can verify ownership.</li>
       <li>Verified deletion requests are processed typically within <strong>30 days</strong>.</li>
+      <li>You can also uninstall the app to remove all locally stored data, and sign out in Settings to stop cloud sync.</li>
+      <li>Purchase records required for tax, refund, or fraud-prevention obligations may be kept for the period the law requires, then deleted.</li>
     </ul>
 
-    <h2>5. Children's Privacy</h2>
+    <h2>Data Retention</h2>
     <p>
-      Ludo is not directed to children under the age of 13 (or the minimum age of digital consent in your
+      Cloud profile, wallet, ratings, and inventory data are kept while your account is active and deleted when
+      you request account deletion. We do not sell your personal information.
+    </p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Ads in Ludo are limited to a general-audience content rating. Ludo is not directed to children under the age of 13 (or the minimum age of digital consent in your
       jurisdiction). We do not knowingly collect personal information from children. If you believe a child
       has provided personal information, please contact us so we can delete it promptly.
     </p>
 
-    <h2>6. Changes to This Policy</h2>
+    <h2>7. Changes to This Policy</h2>
     <p>
       We may update this Privacy Policy from time to time as new features are added. Any updates will be
       posted on this page with an updated Effective Date.
