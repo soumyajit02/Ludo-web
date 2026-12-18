@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Ludo (N0aim)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #11182c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #24304d;
+        --accent: #f5b731;
+        --accent-soft: #262015;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <strong>App:</strong> Ludo (Android: <code>com.n0aimdev.ludo</code> &amp; Web: <code>Ludo-web</code>)<br />
+      <strong>Developer:</strong> N0aim (Soumyajit Mukherjee)<br />
+      <strong>Effective Date:</strong> December 18, 2026<br />
+      <strong>Contact:</strong> <a href="mailto:soumyajitmukherjee0201@gmail.com">soumyajitmukherjee0201@gmail.com</a>
+    </div>
+
+    <p>
+      This Privacy Policy explains how <strong>N0aim (Soumyajit Mukherjee)</strong> collects, uses,
+      and protects your information when you play <strong>Ludo</strong> on Android
+      (<code>com.n0aimdev.ludo</code>) or on the Web (<code>Ludo-web</code>).
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Account Information:</strong> When you sign in via Supabase Auth (e.g., Google OAuth), we collect your email address, unique user ID (<code>auth.uid()</code>), and display username.</li>
+      <li><strong>Gameplay, Rank &amp; Social Data:</strong> Match history, 2P/4P rank points (RP) and MMR, tactical intelligence scores, friends list, friend requests, and Team-Up party state.</li>
+      <li><strong>Virtual Economy &amp; Purchase Metadata:</strong> Your earned Star balance, unlocked cosmetics, VIP status, and purchase verification metadata for SKUs (<code>stars_100</code>, <code>stars_300</code>, <code>stars_750</code>, <code>vip_monthly</code>), including store provider and transaction IDs for cross-platform sync and fraud prevention.</li>
+      <li><strong>Connection &amp; Telemetry Logs:</strong> Basic connection metadata (region, session timestamps, and error/disconnect diagnostics) required to run real-time multiplayer matches and enforce fair abandonment/cooldown rules.</li>
+    </ul>
+    <div class="callout">
+      <strong>Payment Security:</strong> We do <strong>NOT</strong> collect, process, or store raw credit/debit card numbers, CVVs, or UPI PINs. All payments are handled directly by Google Play Billing or Razorpay.
+    </div>
+
+    <h2>2. Third-Party Service Providers</h2>
+    <p>To deliver authentication, cloud sync, multiplayer, and payments, Ludo uses the following processors:</p>
+    <ul>
+      <li><strong>Supabase:</strong> Authentication and PostgreSQL cloud database storage.</li>
+      <li><strong>Google Play Billing:</strong> In-app purchases and VIP subscriptions on Android.</li>
+      <li><strong>Razorpay:</strong> Web payment processing for Star packs and VIP subscriptions.</li>
+      <li><strong>GitHub Pages:</strong> Static hosting for the <code>Ludo-web</code> client and this Privacy Policy.</li>
+      <li><strong>Node.js WebSocket &amp; HTTP Server:</strong> Real-time multiplayer match relay, matchmaking, presence, and purchase verification.</li>
+    </ul>
+
+    <h2>3. Data Security &amp; Encryption</h2>
+    <p>
+      All data transmitted between the Ludo client and our servers, Supabase, and payment providers is
+      <strong>encrypted in transit</strong> using <strong>HTTPS</strong> and <strong>WSS (WebSocket Secure)</strong>.
+      Database access is protected by Row-Level Security (RLS) policies scoped to your authenticated user ID.
+    </p>
+
+    <h2>4. Account &amp; Data Deletion</h2>
+    <p>
+      You may request permanent deletion of your Ludo account and all associated cloud data (profile, wallet,
+      ratings, inventory, and friends) at any time:
+    </p>
+    <ul>
+      <li>Send an email to <a href="mailto:soumyajitmukherjee0201@gmail.com">soumyajitmukherjee0201@gmail.com</a> with the subject line: <strong>Ludo Account Deletion Request</strong>.</li>
+      <li>Include the email address or username linked to your account so we can verify ownership.</li>
+      <li>Verified deletion requests are processed typically within <strong>30 days</strong>.</li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      Ludo is not directed to children under the age of 13 (or the minimum age of digital consent in your
+      jurisdiction). We do not knowingly collect personal information from children. If you believe a child
+      has provided personal information, please contact us so we can delete it promptly.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time as new features are added. Any updates will be
+      posted on this page with an updated Effective Date.
+    </p>
+
+    <footer>
+      &copy; 2026 N0aim (Soumyajit Mukherjee). All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
